@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261213" />
+  <link rel="stylesheet" href="css/style.css?v=20261213b" />
 </head>
 <body>
 
@@ -396,6 +396,8 @@
     <!-- 3단계: 주문 정보 입력 -->
     <form class="drawer-body" id="checkout-view" hidden>
       <p class="checkout-hint" id="checkout-hint">입력하신 정보가 문자에 자동으로 채워집니다.</p>
+      <!-- 스팸 방지용 숨은 칸: 사람은 보지 못하고 봇만 채운다 -->
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
       <div class="form-progress" id="form-progress" aria-hidden="true">
         <div class="form-progress-bar" id="form-progress-bar"></div>
       </div>
@@ -541,7 +543,7 @@
   </div>
 
   <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
-  <script src="js/data.js?v=20261213"></script>
-  <script src="js/app.js?v=20261213"></script>
+  <script src="js/data.js?v=20261213b"></script>
+  <script src="js/app.js?v=20261213b"></script>
 </body>
 </html>

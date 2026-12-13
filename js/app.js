@@ -986,13 +986,20 @@
     // 이번 주문을 기기 기록에 반영 (다음 주문부터 재주문으로 인식)
     recordOrder(phoneDigits, buyerName);
 
-    // (A) 폼 엔드포인트가 있으면 이메일 자동 전송 시도
+    // (A) 폼 엔드포인트가 있으면 주문을 Notion 주문 DB에 기록 (order-worker, 실패해도 문자 흐름은 그대로)
     if (CONFIG.formEndpoint) {
       try {
         await fetch(CONFIG.formEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ order: summary }),
+          body: JSON.stringify({
+            order: summary,
+            name: buyerName,
+            phone,
+            total: itemTotal() - promoDiscount(findPromo(fd.get("promo"))),
+            items: cart.map((c) => ({ name: c.name, weight: c.opt?.weight || "", qty: c.qty, amount: c.price * c.qty })),
+            website: fd.get("website") || "",
+          }),
         });
       } catch { /* 실패해도 아래 수동 전송으로 안내 */ }
     }
