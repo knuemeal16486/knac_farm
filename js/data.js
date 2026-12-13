@@ -135,7 +135,8 @@ const CONFIG = {
   // 상단 공지 바 문구
   announce: "2026년 판매 마감 · 성원에 감사드립니다 · 2027년 10월 수확 예정",
 
-  // (선택) Formspree 등 폼-이메일 서비스 주소를 넣으면 주문이 이메일로 자동 전송됩니다.
+  // (선택) 주문 기록 Worker 주소(예: "https://knacfarm-order.<계정>.workers.dev/order").
+  // 넣으면 주문서 제출 때 Notion 주문 DB에 자동 기록됩니다. (Formspree 같은 폼-이메일 주소도 됩니다)
   // 비워두면 → 고객이 '문자로 주문 보내기' 버튼으로 농장 전화에 바로 전송합니다.
   // 예: "https://formspree.io/f/xxxxxxxx"
   formEndpoint: "",
