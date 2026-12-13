@@ -127,13 +127,13 @@ const GROWTH = [
 const CONFIG = {
   // 판매 상태: false=수확 전(가격·장바구니 숨김, 문의 모드) / true=판매 중
   // ★ 가격을 정하고 수확하면 true 로 바꾸세요.
-  saleOpen: true,
+  saleOpen: false,
 
   // 전화 주문 가능 시간 (24시간 기준, start 이상 end 미만)
   callHours: { start: 8, end: 18 },
 
   // 상단 공지 바 문구
-  announce: "10월 수확 · 선착순 예약 접수 중 · 당도 18 Brix 이상 보장 · 산지직송",
+  announce: "2026년 판매 마감 · 성원에 감사드립니다 · 2027년 10월 수확 예정",
 
   // (선택) Formspree 등 폼-이메일 서비스 주소를 넣으면 주문이 이메일로 자동 전송됩니다.
   // 비워두면 → 고객이 '문자로 주문 보내기' 버튼으로 농장 전화에 바로 전송합니다.
@@ -153,7 +153,7 @@ const CONFIG = {
   // 문구를 바꿀 땐 id도 바꾸기 → '오늘 하루 보지 않기' 누른 사람에게도 새 공지가 다시 보임.
   // {phone} 은 농장 전화번호로 자동 바뀜. \n 은 줄바꿈.
   popupNotice: {
-    show: true,
+    show: false,
     id: "2026-11-20-deadline",
     title: "입금 전에 꼭 주문 문자를 보내 주세요",
     body:
